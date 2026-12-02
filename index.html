@@ -238,7 +238,10 @@ function openGuide(label,key){
  const full=card||base, isSpecific=/^8W-\d+-\d+$/.test(p);
  modalBody.replaceChildren();
  const mode=elem('div',db.worked[p]?'Seçili bağlantı çizimi':card?'Seçili devre özeti':'Bölüm çizimi');mode.className='eyebrow';modalBody.append(mode);
- const h=elem('h2',full[0]);h.id='guideTitle';modalBody.append(h,elem('p',full[1]));
+ const genericIndexed=String(key||'').includes(':') && String(key).split(':')[1]!=='' && !card;
+ const h=elem('h2',genericIndexed?label:full[0]);h.id='guideTitle';modalBody.append(h);
+ if(genericIndexed)modalBody.append(elem('p','Aşağıdaki çizim “'+base[0]+'” bölümüne aittir; seçilen kayıt için ayrı çizim henüz yok.'));
+ modalBody.append(elem('p',full[1]));
  const route=db.worked[p]||(!card?db.lanes[group]:null);
  if(route)modalBody.append(circuitLanes(route));
  else{const parts=elem('ul');parts.className='guideparts';for(const name of full.slice(2))parts.append(elem('li',name));modalBody.append(parts);}
